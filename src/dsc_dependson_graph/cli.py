@@ -1,7 +1,7 @@
 """Draw the dependsOn graph of DSC configuration documents, as a Graphviz graph.
 
 Documents are the files named, or with none, every *.dsc.yaml directly in the dsc folder. Each
-Microsoft.DSC/Include is followed to the file it names (relative to the including file), so the
+Microsoft.DSC/Include is followed to the file it names (relative to the dsc folder), so the
 modules a document pulls in are drawn inside it. An arrow runs from a resource to what it dependsOn.
 Resources whose type has a manifest in <dsc>/resources are custom, and are drawn in a different colour.
 
@@ -67,7 +67,8 @@ def parse_dependency(text: str) -> tuple[str, str] | None:
 
 
 class Loader:
-    def __init__(self) -> None:
+    def __init__(self, root: Path) -> None:
+        self.root = root
         self.ids = itertools.count()
 
     def load(self, path: Path, trail: tuple[Path, ...] = ()) -> list[Resource]:
@@ -87,7 +88,7 @@ class Loader:
                     warn(f"{path}: can't read dependsOn {text!r} of {entry.get('name')}")
             resource = Resource(f"n{next(self.ids)}", entry.get("type", "?"), str(entry.get("name", "?")), deps)
             if resource.type == INCLUDE:
-                target = (path.parent / entry["properties"]["configurationFile"]).resolve()
+                target = (self.root / entry["properties"]["configurationFile"]).resolve()
                 if target in trail or target == path.resolve():
                     warn(f"{path}: {target.name} includes itself, not following it")
                 elif not target.is_file():
@@ -186,7 +187,7 @@ def main() -> None:
     if not documents:
         die(f"no *.dsc.yaml documents in {dsc}")
 
-    loader = Loader()
+    loader = Loader(dsc)
     graph = graphviz.Digraph("dsc", comment="dependsOn graph of DSC configuration documents")
     graph.attr(rankdir="LR", compound="true", fontname="Helvetica", labelloc="t")
     graph.attr("node", fontname="Helvetica", fontsize="10")
