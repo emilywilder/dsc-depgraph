@@ -16,9 +16,9 @@ DSC v3 configurations get large quickly. Once a document pulls in a dozen module
 - **Draws dependencies.** Each `dependsOn: "[resourceId('Type', 'Name')]"` becomes an arrow from the resource to the one it depends on. Dependencies that can't be parsed, or that point outside their document, are reported as warnings.
 - **Marks custom resources.** Resource types with a manifest in `<dsc>/resources/*.dsc.resource.json` are drawn in a different colour from built-in ones.
 - **Three levels of detail.**
-  - `includes` (default): one box per included module, with a resource count.
-  - `linked`: modules are expanded to show the resources that take part in a `dependsOn`.
-  - `all`: every resource is drawn.
+    - `includes` (default): one box per included module, with a resource count.
+    - `linked`: modules are expanded to show the resources that take part in a `dependsOn`.
+    - `all`: every resource is drawn.
 - **Any output format.** Without `-o` it prints the DOT source to stdout. With `-o`, a `.dot` file gets the source and any other extension (`.svg`, `.png`, `.pdf`, ...) is rendered with Graphviz.
 
 ## Install
