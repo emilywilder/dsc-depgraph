@@ -5,7 +5,7 @@ Microsoft.DSC/Include is followed to the file it names (relative to the dsc fold
 modules a document pulls in are drawn inside it. An arrow runs from a resource to what it dependsOn.
 Resources whose type has a manifest in <dsc>/resources are custom, and are drawn in a different colour.
 
-    dsc-dependson-graph [-d dsc] [--detail includes|linked|all] [-o file] [document ...] > deps.dot
+    dsc-depgraph [-d dsc] [--detail includes|linked|all] [-o file] [document ...] > deps.dot
 
 -o picks the output from its extension: .dot writes the source, anything else (.svg, .png, ...) is
 rendered with the `dot` program. Detail is how much of each module is drawn: includes (the default)
@@ -22,7 +22,7 @@ from pathlib import Path
 import graphviz
 import yaml
 
-PROG = "dsc-dependson-graph"
+PROG = "dsc-depgraph"
 INCLUDE = "Microsoft.DSC/Include"
 DOCUMENT_COLOUR = "#f4f4f4"
 INCLUDE_COLOUR = "#dbe7f5"
