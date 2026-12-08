@@ -1,12 +1,12 @@
 [project]
-name = "dsc-dependson-graph"
+name = "dsc-depgraph"
 version = "0.1.0"
 description = "Draw the dependsOn graph of DSC configuration documents as a Graphviz graph"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0", "graphviz>=0.20"]
 
 [project.scripts]
-dsc-dependson-graph = "dsc_dependson_graph.cli:main"
+dsc-depgraph = "dsc_depgraph.cli:main"
 
 [build-system]
 requires = ["hatchling"]

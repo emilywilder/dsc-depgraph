@@ -1,4 +1,4 @@
-# dsc-dependson-graph
+# dsc-depgraph
 
 A command-line tool that draws the `dependsOn` graph of [Microsoft DSC v3](https://learn.microsoft.com/powershell/dsc/overview) configuration documents as a [Graphviz](https://graphviz.org/) diagram.
 
@@ -32,16 +32,16 @@ brew install graphviz                # macOS
 sudo apt install graphviz            # Debian/Ubuntu
 
 # Install the tool
-uv tool install git+https://github.com/emilywilder/dsc_dependsOn_graph
+uv tool install git+https://github.com/emilywilder/dsc-depgraph
 
 # ...or run it once without installing
-uvx --from git+https://github.com/emilywilder/dsc_dependsOn_graph dsc-dependson-graph --help
+uvx --from git+https://github.com/emilywilder/dsc-depgraph dsc-depgraph --help
 ```
 
 ## Usage
 
 ```text
-dsc-dependson-graph [-d DSC] [--detail {includes,linked,all}] [-t TITLE] [-o OUTPUT] [documents ...]
+dsc-depgraph [-d DSC] [--detail {includes,linked,all}] [-t TITLE] [-o OUTPUT] [documents ...]
 ```
 
 | Option | Meaning |
@@ -56,13 +56,13 @@ Examples:
 
 ```sh
 # Overview of every top-level document in ./dsc
-dsc-dependson-graph -o deps.svg
+dsc-depgraph -o deps.svg
 
 # One document, showing the resources that take part in dependsOn
-dsc-dependson-graph --detail linked -o home.svg dsc/home.dsc.yaml
+dsc-depgraph --detail linked -o home.svg dsc/home.dsc.yaml
 
 # Pipe the DOT source to another Graphviz layout
-dsc-dependson-graph --detail all | dot -Tpng -o deps.png
+dsc-depgraph --detail all | dot -Tpng -o deps.png
 ```
 
 It expects a layout like this:
@@ -79,7 +79,7 @@ dsc/
 
 ## Built with
 
-- Python 3.11, packaged with [uv](https://docs.astral.sh/uv/) and [hatchling](https://hatch.pypa.io/) (`src/` layout, `dsc-dependson-graph` console script)
+- Python 3.11, packaged with [uv](https://docs.astral.sh/uv/) and [hatchling](https://hatch.pypa.io/) (`src/` layout, `dsc-depgraph` console script)
 - [PyYAML](https://pyyaml.org/) to read DSC documents
 - [graphviz](https://graphviz.readthedocs.io/) for building and rendering the graph
 
