@@ -2,8 +2,30 @@
 name = "dsc-depgraph"
 version = "0.1.0"
 description = "Draw the dependsOn graph of DSC configuration documents as a Graphviz graph"
+readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Emily Wilder" }]
+keywords = ["dsc", "dsc-v3", "desired-state-configuration", "graphviz", "dependency-graph"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Software Development :: Documentation",
+]
 dependencies = ["PyYAML>=6.0", "graphviz>=0.20"]
+
+[project.urls]
+Homepage = "https://github.com/emilywilder/dsc-depgraph"
+Source = "https://github.com/emilywilder/dsc-depgraph"
+Issues = "https://github.com/emilywilder/dsc-depgraph/issues"
 
 [project.scripts]
 dsc-depgraph = "dsc_depgraph.cli:main"
@@ -11,3 +33,6 @@ dsc-depgraph = "dsc_depgraph.cli:main"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE", "pyproject.toml"]

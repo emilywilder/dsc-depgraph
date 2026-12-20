@@ -23,7 +23,7 @@ DSC v3 configurations get large quickly. Once a document pulls in a dozen module
 
 ## Install
 
-Requires Python 3.11+, [uv](https://docs.astral.sh/uv/), and Graphviz (the `dot` program) for rendering images.
+Requires Python 3.11+ and Graphviz (the `dot` program) for rendering images.
 
 ```sh
 # Install Graphviz, e.g.
@@ -32,10 +32,10 @@ brew install graphviz                # macOS
 sudo apt install graphviz            # Debian/Ubuntu
 
 # Install the tool
-uv tool install git+https://github.com/emilywilder/dsc-depgraph
+pipx install dsc-depgraph     # or: uv tool install dsc-depgraph
 
 # ...or run it once without installing
-uvx --from git+https://github.com/emilywilder/dsc-depgraph dsc-depgraph --help
+uvx dsc-depgraph --help
 ```
 
 ## Usage

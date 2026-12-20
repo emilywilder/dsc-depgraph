@@ -22,6 +22,8 @@ from pathlib import Path
 import graphviz
 import yaml
 
+from dsc_depgraph import __version__
+
 PROG = "dsc-depgraph"
 INCLUDE = "Microsoft.DSC/Include"
 DOCUMENT_COLOUR = "#f4f4f4"
@@ -176,6 +178,7 @@ def main() -> None:
     parser.add_argument("-d", "--dsc", type=Path, default=Path("dsc"), help="the dsc folder (default: ./dsc)")
     parser.add_argument("--detail", choices=["includes", "linked", "all"], default="includes",
                         help="how much of each module to draw (default: includes)")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("-t", "--title", help="graph title")
     parser.add_argument("-o", "--output", type=Path, help="write here; .dot is source, anything else is rendered")
     args = parser.parse_args()
